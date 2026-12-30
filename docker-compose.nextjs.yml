@@ -1,0 +1,20 @@
+services:
+  nextjs-app:
+    image: node:22-alpine
+    container_name: falquillX-nextjs
+    working_dir: /app
+    command: >-
+      sh -c "corepack enable && pnpm install --frozen-lockfile && if [ \"${NEXTJS_SCRIPT:-dev}\" = dev ]; then pnpm run dev --hostname 0.0.0.0; else pnpm run ${NEXTJS_SCRIPT:-dev}; fi"
+    ports:
+      - "${NEXTJS_PORT:-3000}:3000"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOSTNAME: "0.0.0.0"
+    volumes:
+      - ./nextjs-app:/app
+      - nextjs_node_modules:/app/node_modules
+      - nextjs_build:/app/.next
+
+volumes:
+  nextjs_node_modules:
+  nextjs_build:
